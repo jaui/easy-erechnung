@@ -474,7 +474,7 @@ public final class ERechnungApp {
     private void startOldApp() {
         try {
             new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
-                    "-Dfile.encoding=UTF-8", "-cp", System.getProperty("java.class.path"), "de.aronhomberg.Main")
+                    "-Dfile.encoding=UTF-8", "--enable-native-access=ALL-UNNAMED", "-cp", System.getProperty("java.class.path"), "de.aronhomberg.Main")
                     .inheritIO().start();
             log("Alte OCR-Oberfläche gestartet");
         } catch (IOException ex) {

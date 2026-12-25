@@ -22,6 +22,8 @@ val jvmDefaults = listOf(
     "-Dstdout.encoding=UTF-8",
     "-Dstderr.encoding=UTF-8",
     "-Djava.net.useSystemProxies=true",
+    // FlatLaf loads a native library; newer Java versions warn about that and will block it without this
+    "--enable-native-access=ALL-UNNAMED",
     "-Dlog4j2.loggerContextFactory=org.apache.logging.log4j.simple.SimpleLoggerContextFactory",
 )
 
