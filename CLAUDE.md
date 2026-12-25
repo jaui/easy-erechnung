@@ -23,6 +23,9 @@ A Java Swing app (plus CLI Gradle tasks) that creates and validates EN 16931 e-i
 ./gradlew pruefprogrammeLaden -Ptools=kosit,verapdf
 ./gradlew excelRechnungen -Pexcel=build/ci/vorlage.xlsx -PoutDir=build/ci/out -Pxrechnung -Pkosit -Pverapdf
 
+# The CI steps on a Mac in the local network (SSH host `macbuild` or $MAC_BUILD_HOST)
+scripts/mac-build.sh
+
 # TypeScript side (Bun)
 bun install
 bunx vitest run src/bic-check.test.ts

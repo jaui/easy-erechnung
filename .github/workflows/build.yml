@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    # weekly, so renamed release assets at KoSIT / veraPDF are noticed without a push
-    - cron: "17 4 * * 1"
 
 permissions:
   contents: read
@@ -64,7 +61,7 @@ jobs:
 
   validators:
     name: validators (${{ matrix.os }})
-    needs: build
+    # no "needs: build": a macOS build job that no runner picks up would skip the validators on all three systems
     strategy:
       fail-fast: false
       matrix:
