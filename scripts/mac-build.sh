@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the CI steps on a Mac in the local network, for when GitHub has no macOS runner.
+# Runs the CI steps on a Mac in the local network; the GitHub CI does not build on macOS.
 #
 #   scripts/mac-build.sh
 #

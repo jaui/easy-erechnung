@@ -15,7 +15,7 @@ A Java Swing app (plus CLI Gradle tasks) that creates and validates EN 16931 e-i
 ./gradlew run                                    # GUI (main class ERechnungApp)
 ./gradlew installDist                            # start scripts under build/install/easy-e-rechnung/bin
 
-# What CI runs end-to-end (on ubuntu/macos/windows, Java 17 and 25):
+# What CI runs end-to-end (on ubuntu/windows, Java 17 and 25):
 ./gradlew test installDist
 ./gradlew excelVorlage -PoutFile=build/ci/vorlage.xlsx
 ./gradlew excelRechnungen -Pexcel=build/ci/vorlage.xlsx -PoutDir=build/ci/out
@@ -23,7 +23,7 @@ A Java Swing app (plus CLI Gradle tasks) that creates and validates EN 16931 e-i
 ./gradlew pruefprogrammeLaden -Ptools=kosit,verapdf
 ./gradlew excelRechnungen -Pexcel=build/ci/vorlage.xlsx -PoutDir=build/ci/out -Pxrechnung -Pkosit -Pverapdf
 
-# The CI steps on a Mac in the local network (SSH host `macbuild` or $MAC_BUILD_HOST)
+# macOS is not built on GitHub; this runs the CI steps on a Mac in the local network (SSH host `macbuild` or $MAC_BUILD_HOST)
 scripts/mac-build.sh
 
 # TypeScript side (Bun)

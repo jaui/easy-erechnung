@@ -91,7 +91,7 @@ Licenses of the downloaded tools: KoSIT validator and XRechnung configuration **
 
 ## 💻 Platforms
 
-easy-e-rechnung runs on **macOS, Linux and Windows**. The [CI](https://github.com/jaui/easy-erechnung/actions/workflows/build.yml) runs the unit tests and an end-to-end run with sample data (Excel template → e-invoices, validated with Mustang, and in a second job with the downloaded KoSIT and veraPDF) on all three systems. The **GUI has so far only been tested manually on Windows**.
+easy-e-rechnung runs on **macOS, Linux and Windows**. The [CI](https://github.com/jaui/easy-erechnung/actions/workflows/build.yml) runs the unit tests and an end-to-end run with sample data (Excel template → e-invoices, validated with Mustang, and in a second job with the downloaded KoSIT and veraPDF) on Linux and Windows. macOS is not built on GitHub; the same steps were last run successfully on **macOS 27.2.1 (Apple Silicon)** with Java 17 and 25, KoSIT and veraPDF (commit `c878c22`, 2026-12-25), using [`scripts/mac-build.sh`](scripts/mac-build.sh). The **GUI has so far only been tested manually on Windows**.
 
 **macOS setup:**
 
