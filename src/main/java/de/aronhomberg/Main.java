@@ -1263,11 +1263,9 @@ public class Main {
                 "--output",         outputJsonPath,
                 "--mode",           invoiceMode,
                 "--json-base-url",  jsonBaseUrl,
-                "--json-api-key",   jsonApiKey,
                 "--json-model",     jsonModelName,
                 "--json-reasoning", jsonReasoning,
                 "--ocr-base-url",   ocrBaseUrl,
-                "--ocr-api-key",    ocrApiKey,
                 "--ocr-model",      ocrModelName,
                 "--ocr-reasoning",  ocrReasoning
         ));
@@ -1276,6 +1274,9 @@ public class Main {
         System.out.println("  " + String.join(" ", command));
 
         ProcessBuilder pb = new ProcessBuilder(command);
+        // API keys go through the environment: command lines are printed above and visible in the process list
+        pb.environment().put("JSON_API_KEY", jsonApiKey);
+        pb.environment().put("OCR_API_KEY", ocrApiKey);
         pb.directory(new File(currentPath));
         pb.redirectErrorStream(true);  // merge stderr → stdout so we see everything
 
